@@ -63106,7 +63106,8 @@ const builtinExtensions = {
   ev3: () => __webpack_require__(/*! ../extensions/scratch3_ev3 */ "./node_modules/scratch-vm/src/extensions/scratch3_ev3/index.js"),
   makeymakey: () => __webpack_require__(/*! ../extensions/scratch3_makeymakey */ "./node_modules/scratch-vm/src/extensions/scratch3_makeymakey/index.js"),
   boost: () => __webpack_require__(/*! ../extensions/scratch3_boost */ "./node_modules/scratch-vm/src/extensions/scratch3_boost/index.js"),
-  gdxfor: () => __webpack_require__(/*! ../extensions/scratch3_gdx_for */ "./node_modules/scratch-vm/src/extensions/scratch3_gdx_for/index.js")
+  gdxfor: () => __webpack_require__(/*! ../extensions/scratch3_gdx_for */ "./node_modules/scratch-vm/src/extensions/scratch3_gdx_for/index.js"),
+  blockjs: () => __webpack_require__(/*! ../extensions/scratch3_blockjs */ "./node_modules/scratch-vm/src/extensions/scratch3_blockjs/index.js")
 };
 
 /**
@@ -63527,6 +63528,510 @@ const TargetType = {
   STAGE: 'stage'
 };
 module.exports = TargetType;
+
+/***/ },
+
+/***/ "./node_modules/scratch-vm/src/extensions/scratch3_blockjs/index.js"
+/*!**************************************************************************!*\
+  !*** ./node_modules/scratch-vm/src/extensions/scratch3_blockjs/index.js ***!
+  \**************************************************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+const ArgumentType = __webpack_require__(/*! ../../extension-support/argument-type */ "./node_modules/scratch-vm/src/extension-support/argument-type.js");
+const BlockType = __webpack_require__(/*! ../../extension-support/block-type */ "./node_modules/scratch-vm/src/extension-support/block-type.js");
+class Scratch3BlockJS {
+  constructor(runtime) {
+    this.runtime = runtime;
+    this.values = Object.create(null);
+  }
+  getInfo() {
+    return {
+      id: 'blockjs',
+      name: 'BlockJS',
+      color1: '#E5A329',
+      color2: '#CC8618',
+      color3: '#A96D0E',
+      blocks: [{
+        opcode: 'setValue',
+        blockType: BlockType.COMMAND,
+        text: 'set JavaScript variable [NAME] to [VALUE]',
+        arguments: {
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myVariable'
+          },
+          VALUE: {
+            type: ArgumentType.STRING,
+            defaultValue: 'Hello World'
+          }
+        }
+      }, {
+        opcode: 'getValue',
+        blockType: BlockType.REPORTER,
+        text: 'JavaScript variable [NAME]',
+        arguments: {
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myVariable'
+          }
+        }
+      }, {
+        opcode: 'deleteValue',
+        blockType: BlockType.COMMAND,
+        text: 'delete JavaScript variable [NAME]',
+        arguments: {
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myVariable'
+          }
+        }
+      }, '---', {
+        opcode: 'typeOf',
+        blockType: BlockType.REPORTER,
+        text: 'typeof [VALUE]',
+        arguments: {
+          VALUE: {
+            type: ArgumentType.STRING,
+            defaultValue: 'hello'
+          }
+        }
+      }, {
+        opcode: 'toNumber',
+        blockType: BlockType.REPORTER,
+        text: 'Number([VALUE])',
+        arguments: {
+          VALUE: {
+            type: ArgumentType.STRING,
+            defaultValue: '123'
+          }
+        }
+      }, {
+        opcode: 'toString',
+        blockType: BlockType.REPORTER,
+        text: 'String([VALUE])',
+        arguments: {
+          VALUE: {
+            type: ArgumentType.STRING,
+            defaultValue: '123'
+          }
+        }
+      }, {
+        opcode: 'toBoolean',
+        blockType: BlockType.BOOLEAN,
+        text: 'Boolean([VALUE])',
+        arguments: {
+          VALUE: {
+            type: ArgumentType.STRING,
+            defaultValue: 'true'
+          }
+        }
+      }, '---', {
+        opcode: 'math',
+        blockType: BlockType.REPORTER,
+        text: '[A] [OP] [B]',
+        arguments: {
+          A: {
+            type: ArgumentType.NUMBER,
+            defaultValue: 10
+          },
+          OP: {
+            type: ArgumentType.STRING,
+            menu: 'operators',
+            defaultValue: '+'
+          },
+          B: {
+            type: ArgumentType.NUMBER,
+            defaultValue: 5
+          }
+        }
+      }, {
+        opcode: 'mathFunction',
+        blockType: BlockType.REPORTER,
+        text: '[FUNCTION] of [VALUE]',
+        arguments: {
+          FUNCTION: {
+            type: ArgumentType.STRING,
+            menu: 'mathFunctions',
+            defaultValue: 'round'
+          },
+          VALUE: {
+            type: ArgumentType.NUMBER,
+            defaultValue: 3.7
+          }
+        }
+      }, '---', {
+        opcode: 'stringLength',
+        blockType: BlockType.REPORTER,
+        text: 'length of string [TEXT]',
+        arguments: {
+          TEXT: {
+            type: ArgumentType.STRING,
+            defaultValue: 'Hello'
+          }
+        }
+      }, {
+        opcode: 'charAt',
+        blockType: BlockType.REPORTER,
+        text: 'character [INDEX] of string [TEXT]',
+        arguments: {
+          INDEX: {
+            type: ArgumentType.NUMBER,
+            defaultValue: 1
+          },
+          TEXT: {
+            type: ArgumentType.STRING,
+            defaultValue: 'Hello'
+          }
+        }
+      }, {
+        opcode: 'includes',
+        blockType: BlockType.BOOLEAN,
+        text: '[TEXT] includes [SEARCH]',
+        arguments: {
+          TEXT: {
+            type: ArgumentType.STRING,
+            defaultValue: 'Hello World'
+          },
+          SEARCH: {
+            type: ArgumentType.STRING,
+            defaultValue: 'World'
+          }
+        }
+      }, {
+        opcode: 'replace',
+        blockType: BlockType.REPORTER,
+        text: 'replace [SEARCH] with [REPLACEMENT] in [TEXT]',
+        arguments: {
+          SEARCH: {
+            type: ArgumentType.STRING,
+            defaultValue: 'World'
+          },
+          REPLACEMENT: {
+            type: ArgumentType.STRING,
+            defaultValue: 'JavaScript'
+          },
+          TEXT: {
+            type: ArgumentType.STRING,
+            defaultValue: 'Hello World'
+          }
+        }
+      }, '---', {
+        opcode: 'createArray',
+        blockType: BlockType.COMMAND,
+        text: 'create array [NAME] from JSON [JSON]',
+        arguments: {
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myArray'
+          },
+          JSON: {
+            type: ArgumentType.STRING,
+            defaultValue: '[1,2,3]'
+          }
+        }
+      }, {
+        opcode: 'arrayLength',
+        blockType: BlockType.REPORTER,
+        text: 'length of array [NAME]',
+        arguments: {
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myArray'
+          }
+        }
+      }, {
+        opcode: 'arrayGet',
+        blockType: BlockType.REPORTER,
+        text: 'item [INDEX] of array [NAME]',
+        arguments: {
+          INDEX: {
+            type: ArgumentType.NUMBER,
+            defaultValue: 1
+          },
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myArray'
+          }
+        }
+      }, {
+        opcode: 'arraySet',
+        blockType: BlockType.COMMAND,
+        text: 'set item [INDEX] of array [NAME] to [VALUE]',
+        arguments: {
+          INDEX: {
+            type: ArgumentType.NUMBER,
+            defaultValue: 1
+          },
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myArray'
+          },
+          VALUE: {
+            type: ArgumentType.STRING,
+            defaultValue: 'hello'
+          }
+        }
+      }, {
+        opcode: 'arrayPush',
+        blockType: BlockType.COMMAND,
+        text: 'push [VALUE] to array [NAME]',
+        arguments: {
+          VALUE: {
+            type: ArgumentType.STRING,
+            defaultValue: 'hello'
+          },
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myArray'
+          }
+        }
+      }, {
+        opcode: 'arrayPop',
+        blockType: BlockType.REPORTER,
+        text: 'pop from array [NAME]',
+        arguments: {
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myArray'
+          }
+        }
+      }, '---', {
+        opcode: 'createObject',
+        blockType: BlockType.COMMAND,
+        text: 'create object [NAME] from JSON [JSON]',
+        arguments: {
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myObject'
+          },
+          JSON: {
+            type: ArgumentType.STRING,
+            defaultValue: '{"name":"WaffleScript"}'
+          }
+        }
+      }, {
+        opcode: 'objectGet',
+        blockType: BlockType.REPORTER,
+        text: 'property [PROPERTY] of object [NAME]',
+        arguments: {
+          PROPERTY: {
+            type: ArgumentType.STRING,
+            defaultValue: 'name'
+          },
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myObject'
+          }
+        }
+      }, {
+        opcode: 'objectSet',
+        blockType: BlockType.COMMAND,
+        text: 'set property [PROPERTY] of object [NAME] to [VALUE]',
+        arguments: {
+          PROPERTY: {
+            type: ArgumentType.STRING,
+            defaultValue: 'name'
+          },
+          NAME: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myObject'
+          },
+          VALUE: {
+            type: ArgumentType.STRING,
+            defaultValue: 'BlockJS'
+          }
+        }
+      }, '---', {
+        opcode: 'jsonStringify',
+        blockType: BlockType.REPORTER,
+        text: 'JSON.stringify [VALUE]',
+        arguments: {
+          VALUE: {
+            type: ArgumentType.STRING,
+            defaultValue: 'myObject'
+          }
+        }
+      }, {
+        opcode: 'jsonParse',
+        blockType: BlockType.REPORTER,
+        text: 'JSON.parse [JSON]',
+        arguments: {
+          JSON: {
+            type: ArgumentType.STRING,
+            defaultValue: '{"hello":"world"}'
+          }
+        }
+      }],
+      menus: {
+        operators: {
+          acceptReporters: true,
+          items: ['+', '-', '*', '/', '%', '**', '>', '<', '==']
+        },
+        mathFunctions: {
+          acceptReporters: true,
+          items: ['round', 'floor', 'ceil', 'abs', 'sqrt', 'sin', 'cos', 'tan', 'log', 'random']
+        }
+      }
+    };
+  }
+  setValue(args) {
+    this.values[String(args.NAME)] = args.VALUE;
+  }
+  getValue(args) {
+    const name = String(args.NAME);
+    return Object.prototype.hasOwnProperty.call(this.values, name) ? this.values[name] : '';
+  }
+  deleteValue(args) {
+    delete this.values[String(args.NAME)];
+  }
+  typeOf(args) {
+    return typeof args.VALUE;
+  }
+  toNumber(args) {
+    return Number(args.VALUE);
+  }
+  toString(args) {
+    return String(args.VALUE);
+  }
+  toBoolean(args) {
+    return Boolean(args.VALUE);
+  }
+  math(args) {
+    const a = Number(args.A);
+    const b = Number(args.B);
+    switch (String(args.OP)) {
+      case '+':
+        return a + b;
+      case '-':
+        return a - b;
+      case '*':
+        return a * b;
+      case '/':
+        return a / b;
+      case '%':
+        return a % b;
+      case '**':
+        return Math.pow(a, b);
+      case '>':
+        return a > b;
+      case '<':
+        return a < b;
+      case '==':
+        return a === b;
+      default:
+        return 0;
+    }
+  }
+  mathFunction(args) {
+    const value = Number(args.VALUE);
+    switch (String(args.FUNCTION)) {
+      case 'round':
+        return Math.round(value);
+      case 'floor':
+        return Math.floor(value);
+      case 'ceil':
+        return Math.ceil(value);
+      case 'abs':
+        return Math.abs(value);
+      case 'sqrt':
+        return Math.sqrt(value);
+      case 'sin':
+        return Math.sin(value);
+      case 'cos':
+        return Math.cos(value);
+      case 'tan':
+        return Math.tan(value);
+      case 'log':
+        return Math.log(value);
+      case 'random':
+        return Math.random() * value;
+      default:
+        return 0;
+    }
+  }
+  stringLength(args) {
+    return String(args.TEXT).length;
+  }
+  charAt(args) {
+    return String(args.TEXT).charAt(Math.max(0, Number(args.INDEX) - 1));
+  }
+  includes(args) {
+    return String(args.TEXT).includes(String(args.SEARCH));
+  }
+  replace(args) {
+    return String(args.TEXT).replace(String(args.SEARCH), String(args.REPLACEMENT));
+  }
+  createArray(args) {
+    try {
+      const value = JSON.parse(args.JSON);
+      this.values[String(args.NAME)] = Array.isArray(value) ? value : [];
+    } catch (e) {
+      this.values[String(args.NAME)] = [];
+    }
+  }
+  _getArray(name) {
+    const value = this.values[String(name)];
+    return Array.isArray(value) ? value : [];
+  }
+  arrayLength(args) {
+    return this._getArray(args.NAME).length;
+  }
+  arrayGet(args) {
+    const index = Math.floor(Number(args.INDEX)) - 1;
+    const value = this._getArray(args.NAME)[index];
+    return value === undefined ? '' : value;
+  }
+  arraySet(args) {
+    const index = Math.floor(Number(args.INDEX)) - 1;
+    const array = this._getArray(args.NAME);
+    if (index >= 0 && index < 10000) {
+      array[index] = args.VALUE;
+    }
+  }
+  arrayPush(args) {
+    this._getArray(args.NAME).push(args.VALUE);
+  }
+  arrayPop(args) {
+    const value = this._getArray(args.NAME).pop();
+    return value === undefined ? '' : value;
+  }
+  createObject(args) {
+    try {
+      const value = JSON.parse(args.JSON);
+      this.values[String(args.NAME)] = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    } catch (e) {
+      this.values[String(args.NAME)] = {};
+    }
+  }
+  objectGet(args) {
+    const object = this.values[String(args.NAME)];
+    if (!object || typeof object !== 'object') return '';
+    const value = object[String(args.PROPERTY)];
+    return value === undefined ? '' : value;
+  }
+  objectSet(args) {
+    const object = this.values[String(args.NAME)];
+    if (object && typeof object === 'object' && !Array.isArray(object)) {
+      object[String(args.PROPERTY)] = args.VALUE;
+    }
+  }
+  jsonStringify(args) {
+    const value = this.values[String(args.VALUE)];
+    try {
+      return JSON.stringify(value === undefined ? args.VALUE : value);
+    } catch (e) {
+      return '';
+    }
+  }
+  jsonParse(args) {
+    try {
+      return JSON.stringify(JSON.parse(args.JSON));
+    } catch (e) {
+      return '';
+    }
+  }
+}
+module.exports = Scratch3BlockJS;
 
 /***/ },
 
@@ -107563,9 +108068,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _raw_loader_cd21514d0531fdffb22204e0ec5ed84a_svg___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg? */ "./node_modules/raw-loader/dist/cjs.js!./src/lib/default-project/cd21514d0531fdffb22204e0ec5ed84a.svg?");
 /* harmony import */ var _raw_loader_bcf454acf82e4504149f7ffe07081dbc_svg___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! !raw-loader!./bcf454acf82e4504149f7ffe07081dbc.svg? */ "./node_modules/raw-loader/dist/cjs.js!./src/lib/default-project/bcf454acf82e4504149f7ffe07081dbc.svg?");
 /* harmony import */ var _raw_loader_0fb9be3e8397c983338cb71dc84d0b25_svg___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! !raw-loader!./0fb9be3e8397c983338cb71dc84d0b25.svg? */ "./node_modules/raw-loader/dist/cjs.js!./src/lib/default-project/0fb9be3e8397c983338cb71dc84d0b25.svg?");
+/* harmony import */ var _raw_loader_waffie_svg___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! !raw-loader!./waffie.svg? */ "./node_modules/raw-loader/dist/cjs.js!./src/lib/default-project/waffie.svg?");
 
 
 /* eslint-disable import/no-unresolved */
+
 
 
 
@@ -107612,6 +108119,11 @@ const defaultProject = translator => {
     assetType: 'ImageVector',
     dataFormat: 'SVG',
     data: encoder.encode(_raw_loader_0fb9be3e8397c983338cb71dc84d0b25_svg___WEBPACK_IMPORTED_MODULE_5__["default"])
+  }, {
+    id: '7ea21c297e3eaa14339af967d3b1ec3c',
+    assetType: 'ImageVector',
+    dataFormat: 'SVG',
+    data: encoder.encode(_raw_loader_waffie_svg___WEBPACK_IMPORTED_MODULE_6__["default"])
   }];
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (defaultProject);
@@ -107639,34 +108151,20 @@ function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = 
 
 
 let messages = (0,react_intl__WEBPACK_IMPORTED_MODULE_0__.defineMessages)({
-  meow: {
-    "id": "gui.defaultProject.meow",
-    "defaultMessage": "Meow"
-  },
   variable: {
     "id": "gui.defaultProject.variable",
     "defaultMessage": "my variable"
   }
 });
 messages = _objectSpread(_objectSpread({}, messages), _shared_messages__WEBPACK_IMPORTED_MODULE_1__["default"]);
-
-// use the default message if a translation function is not passed
 const defaultTranslator = msgObj => msgObj.defaultMessage;
-
-/**
- * Generate a localized version of the default project
- * @param {function} translateFunction a function to use for translating the default names
- * @return {object} the project data json for the default project
- */
 const projectData = translateFunction => {
   const translator = translateFunction || defaultTranslator;
   return {
     targets: [{
       isStage: true,
       name: 'Stage',
-      variables: {
-        '`jEk@4|i[#Fk?(8x)AV.-my variable': [translator(messages.variable), 0]
-      },
+      variables: {},
       lists: {},
       broadcasts: {},
       blocks: {},
@@ -107691,11 +108189,38 @@ const projectData = translateFunction => {
         md5ext: '83a9787d4cb6f3b7632b4ddfebf74367.wav'
       }],
       volume: 100
+    }, {
+      isStage: false,
+      name: 'Waffie',
+      variables: {},
+      lists: {},
+      broadcasts: {},
+      blocks: {},
+      currentCostume: 0,
+      costumes: [{
+        assetId: '7ea21c297e3eaa14339af967d3b1ec3c',
+        name: 'Waffie',
+        bitmapResolution: 1,
+        md5ext: '7ea21c297e3eaa14339af967d3b1ec3c.svg',
+        dataFormat: 'svg',
+        rotationCenterX: 41.14989,
+        rotationCenterY: 50.86785
+      }],
+      sounds: [],
+      volume: 100,
+      layerOrder: 1,
+      visible: true,
+      x: 0,
+      y: 0,
+      size: 100,
+      direction: 90,
+      draggable: false,
+      rotationStyle: 'all around'
     }],
     meta: {
       semver: '3.0.0',
       vm: '0.1.0',
-      agent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_13_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36' // eslint-disable-line max-len
+      agent: 'Mozilla/5.0'
     }
   };
 };
@@ -111483,36 +112008,40 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react_intl__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-intl */ "./node_modules/react-intl/lib/index.es.js");
-/* harmony import */ var _music_music_png__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./music/music.png */ "./src/lib/libraries/extensions/music/music.png");
-/* harmony import */ var _music_music_small_svg__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./music/music-small.svg */ "./src/lib/libraries/extensions/music/music-small.svg");
-/* harmony import */ var _pen_pen_png__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./pen/pen.png */ "./src/lib/libraries/extensions/pen/pen.png");
-/* harmony import */ var _pen_pen_small_svg__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./pen/pen-small.svg */ "./src/lib/libraries/extensions/pen/pen-small.svg");
-/* harmony import */ var _videoSensing_video_sensing_png__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./videoSensing/video-sensing.png */ "./src/lib/libraries/extensions/videoSensing/video-sensing.png");
-/* harmony import */ var _videoSensing_video_sensing_small_svg__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./videoSensing/video-sensing-small.svg */ "./src/lib/libraries/extensions/videoSensing/video-sensing-small.svg");
-/* harmony import */ var _text2speech_text2speech_png__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./text2speech/text2speech.png */ "./src/lib/libraries/extensions/text2speech/text2speech.png");
-/* harmony import */ var _text2speech_text2speech_small_svg__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./text2speech/text2speech-small.svg */ "./src/lib/libraries/extensions/text2speech/text2speech-small.svg");
-/* harmony import */ var _translate_translate_png__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./translate/translate.png */ "./src/lib/libraries/extensions/translate/translate.png");
-/* harmony import */ var _translate_translate_small_png__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./translate/translate-small.png */ "./src/lib/libraries/extensions/translate/translate-small.png");
-/* harmony import */ var _makeymakey_makeymakey_png__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./makeymakey/makeymakey.png */ "./src/lib/libraries/extensions/makeymakey/makeymakey.png");
-/* harmony import */ var _makeymakey_makeymakey_small_svg__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./makeymakey/makeymakey-small.svg */ "./src/lib/libraries/extensions/makeymakey/makeymakey-small.svg");
-/* harmony import */ var _microbit_microbit_png__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./microbit/microbit.png */ "./src/lib/libraries/extensions/microbit/microbit.png");
-/* harmony import */ var _microbit_microbit_small_svg__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./microbit/microbit-small.svg */ "./src/lib/libraries/extensions/microbit/microbit-small.svg");
-/* harmony import */ var _microbit_microbit_illustration_svg__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./microbit/microbit-illustration.svg */ "./src/lib/libraries/extensions/microbit/microbit-illustration.svg");
-/* harmony import */ var _ev3_ev3_png__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./ev3/ev3.png */ "./src/lib/libraries/extensions/ev3/ev3.png");
-/* harmony import */ var _ev3_ev3_small_svg__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./ev3/ev3-small.svg */ "./src/lib/libraries/extensions/ev3/ev3-small.svg");
-/* harmony import */ var _ev3_ev3_hub_illustration_svg__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./ev3/ev3-hub-illustration.svg */ "./src/lib/libraries/extensions/ev3/ev3-hub-illustration.svg");
-/* harmony import */ var _wedo2_wedo_png__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./wedo2/wedo.png */ "./src/lib/libraries/extensions/wedo2/wedo.png");
-/* harmony import */ var _wedo2_wedo_small_svg__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./wedo2/wedo-small.svg */ "./src/lib/libraries/extensions/wedo2/wedo-small.svg");
-/* harmony import */ var _wedo2_wedo_illustration_svg__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./wedo2/wedo-illustration.svg */ "./src/lib/libraries/extensions/wedo2/wedo-illustration.svg");
-/* harmony import */ var _wedo2_wedo_button_illustration_svg__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./wedo2/wedo-button-illustration.svg */ "./src/lib/libraries/extensions/wedo2/wedo-button-illustration.svg");
-/* harmony import */ var _boost_boost_png__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./boost/boost.png */ "./src/lib/libraries/extensions/boost/boost.png");
-/* harmony import */ var _boost_boost_small_svg__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./boost/boost-small.svg */ "./src/lib/libraries/extensions/boost/boost-small.svg");
-/* harmony import */ var _boost_boost_illustration_svg__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./boost/boost-illustration.svg */ "./src/lib/libraries/extensions/boost/boost-illustration.svg");
-/* harmony import */ var _boost_boost_button_illustration_svg__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./boost/boost-button-illustration.svg */ "./src/lib/libraries/extensions/boost/boost-button-illustration.svg");
-/* harmony import */ var _gdxfor_gdxfor_png__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./gdxfor/gdxfor.png */ "./src/lib/libraries/extensions/gdxfor/gdxfor.png");
-/* harmony import */ var _gdxfor_gdxfor_small_svg__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./gdxfor/gdxfor-small.svg */ "./src/lib/libraries/extensions/gdxfor/gdxfor-small.svg");
-/* harmony import */ var _gdxfor_gdxfor_illustration_svg__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./gdxfor/gdxfor-illustration.svg */ "./src/lib/libraries/extensions/gdxfor/gdxfor-illustration.svg");
+/* harmony import */ var _blockjs_blockjs_banner_svg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./blockjs/blockjs-banner.svg */ "./src/lib/libraries/extensions/blockjs/blockjs-banner.svg");
+/* harmony import */ var _blockjs_blockjs_small_svg__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./blockjs/blockjs-small.svg */ "./src/lib/libraries/extensions/blockjs/blockjs-small.svg");
+/* harmony import */ var react_intl__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-intl */ "./node_modules/react-intl/lib/index.es.js");
+/* harmony import */ var _music_music_png__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./music/music.png */ "./src/lib/libraries/extensions/music/music.png");
+/* harmony import */ var _music_music_small_svg__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./music/music-small.svg */ "./src/lib/libraries/extensions/music/music-small.svg");
+/* harmony import */ var _pen_pen_png__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./pen/pen.png */ "./src/lib/libraries/extensions/pen/pen.png");
+/* harmony import */ var _pen_pen_small_svg__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./pen/pen-small.svg */ "./src/lib/libraries/extensions/pen/pen-small.svg");
+/* harmony import */ var _videoSensing_video_sensing_png__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./videoSensing/video-sensing.png */ "./src/lib/libraries/extensions/videoSensing/video-sensing.png");
+/* harmony import */ var _videoSensing_video_sensing_small_svg__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./videoSensing/video-sensing-small.svg */ "./src/lib/libraries/extensions/videoSensing/video-sensing-small.svg");
+/* harmony import */ var _text2speech_text2speech_png__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./text2speech/text2speech.png */ "./src/lib/libraries/extensions/text2speech/text2speech.png");
+/* harmony import */ var _text2speech_text2speech_small_svg__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./text2speech/text2speech-small.svg */ "./src/lib/libraries/extensions/text2speech/text2speech-small.svg");
+/* harmony import */ var _translate_translate_png__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./translate/translate.png */ "./src/lib/libraries/extensions/translate/translate.png");
+/* harmony import */ var _translate_translate_small_png__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./translate/translate-small.png */ "./src/lib/libraries/extensions/translate/translate-small.png");
+/* harmony import */ var _makeymakey_makeymakey_png__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./makeymakey/makeymakey.png */ "./src/lib/libraries/extensions/makeymakey/makeymakey.png");
+/* harmony import */ var _makeymakey_makeymakey_small_svg__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./makeymakey/makeymakey-small.svg */ "./src/lib/libraries/extensions/makeymakey/makeymakey-small.svg");
+/* harmony import */ var _microbit_microbit_png__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./microbit/microbit.png */ "./src/lib/libraries/extensions/microbit/microbit.png");
+/* harmony import */ var _microbit_microbit_small_svg__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./microbit/microbit-small.svg */ "./src/lib/libraries/extensions/microbit/microbit-small.svg");
+/* harmony import */ var _microbit_microbit_illustration_svg__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./microbit/microbit-illustration.svg */ "./src/lib/libraries/extensions/microbit/microbit-illustration.svg");
+/* harmony import */ var _ev3_ev3_png__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./ev3/ev3.png */ "./src/lib/libraries/extensions/ev3/ev3.png");
+/* harmony import */ var _ev3_ev3_small_svg__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./ev3/ev3-small.svg */ "./src/lib/libraries/extensions/ev3/ev3-small.svg");
+/* harmony import */ var _ev3_ev3_hub_illustration_svg__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./ev3/ev3-hub-illustration.svg */ "./src/lib/libraries/extensions/ev3/ev3-hub-illustration.svg");
+/* harmony import */ var _wedo2_wedo_png__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./wedo2/wedo.png */ "./src/lib/libraries/extensions/wedo2/wedo.png");
+/* harmony import */ var _wedo2_wedo_small_svg__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./wedo2/wedo-small.svg */ "./src/lib/libraries/extensions/wedo2/wedo-small.svg");
+/* harmony import */ var _wedo2_wedo_illustration_svg__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./wedo2/wedo-illustration.svg */ "./src/lib/libraries/extensions/wedo2/wedo-illustration.svg");
+/* harmony import */ var _wedo2_wedo_button_illustration_svg__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./wedo2/wedo-button-illustration.svg */ "./src/lib/libraries/extensions/wedo2/wedo-button-illustration.svg");
+/* harmony import */ var _boost_boost_png__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./boost/boost.png */ "./src/lib/libraries/extensions/boost/boost.png");
+/* harmony import */ var _boost_boost_small_svg__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./boost/boost-small.svg */ "./src/lib/libraries/extensions/boost/boost-small.svg");
+/* harmony import */ var _boost_boost_illustration_svg__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./boost/boost-illustration.svg */ "./src/lib/libraries/extensions/boost/boost-illustration.svg");
+/* harmony import */ var _boost_boost_button_illustration_svg__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./boost/boost-button-illustration.svg */ "./src/lib/libraries/extensions/boost/boost-button-illustration.svg");
+/* harmony import */ var _gdxfor_gdxfor_png__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./gdxfor/gdxfor.png */ "./src/lib/libraries/extensions/gdxfor/gdxfor.png");
+/* harmony import */ var _gdxfor_gdxfor_small_svg__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./gdxfor/gdxfor-small.svg */ "./src/lib/libraries/extensions/gdxfor/gdxfor-small.svg");
+/* harmony import */ var _gdxfor_gdxfor_illustration_svg__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./gdxfor/gdxfor-illustration.svg */ "./src/lib/libraries/extensions/gdxfor/gdxfor-illustration.svg");
+
+
 
 
 
@@ -111550,69 +112079,69 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ([{
-  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Music",
     id: "gui.extension.music.name"
   }),
   extensionId: 'music',
-  iconURL: _music_music_png__WEBPACK_IMPORTED_MODULE_2__,
-  insetIconURL: _music_music_small_svg__WEBPACK_IMPORTED_MODULE_3__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _music_music_png__WEBPACK_IMPORTED_MODULE_4__,
+  insetIconURL: _music_music_small_svg__WEBPACK_IMPORTED_MODULE_5__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Play instruments and drums.",
     id: "gui.extension.music.description"
   }),
   featured: true
 }, {
-  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Pen",
     id: "gui.extension.pen.name"
   }),
   extensionId: 'pen',
-  iconURL: _pen_pen_png__WEBPACK_IMPORTED_MODULE_4__,
-  insetIconURL: _pen_pen_small_svg__WEBPACK_IMPORTED_MODULE_5__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _pen_pen_png__WEBPACK_IMPORTED_MODULE_6__,
+  insetIconURL: _pen_pen_small_svg__WEBPACK_IMPORTED_MODULE_7__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Draw with your sprites.",
     id: "gui.extension.pen.description"
   }),
   featured: true
 }, {
-  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Video Sensing",
     id: "gui.extension.videosensing.name"
   }),
   extensionId: 'videoSensing',
-  iconURL: _videoSensing_video_sensing_png__WEBPACK_IMPORTED_MODULE_6__,
-  insetIconURL: _videoSensing_video_sensing_small_svg__WEBPACK_IMPORTED_MODULE_7__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _videoSensing_video_sensing_png__WEBPACK_IMPORTED_MODULE_8__,
+  insetIconURL: _videoSensing_video_sensing_small_svg__WEBPACK_IMPORTED_MODULE_9__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Sense motion with the camera.",
     id: "gui.extension.videosensing.description"
   }),
   featured: true
 }, {
-  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Text to Speech",
     id: "gui.extension.text2speech.name"
   }),
   extensionId: 'text2speech',
   collaborator: 'Amazon Web Services',
-  iconURL: _text2speech_text2speech_png__WEBPACK_IMPORTED_MODULE_8__,
-  insetIconURL: _text2speech_text2speech_small_svg__WEBPACK_IMPORTED_MODULE_9__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _text2speech_text2speech_png__WEBPACK_IMPORTED_MODULE_10__,
+  insetIconURL: _text2speech_text2speech_small_svg__WEBPACK_IMPORTED_MODULE_11__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Make your projects talk.",
     id: "gui.extension.text2speech.description"
   }),
   featured: true,
   internetConnectionRequired: true
 }, {
-  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  name: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Translate",
     id: "gui.extension.translate.name"
   }),
   extensionId: 'translate',
   collaborator: 'Google',
-  iconURL: _translate_translate_png__WEBPACK_IMPORTED_MODULE_10__,
-  insetIconURL: _translate_translate_small_png__WEBPACK_IMPORTED_MODULE_11__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _translate_translate_png__WEBPACK_IMPORTED_MODULE_12__,
+  insetIconURL: _translate_translate_small_png__WEBPACK_IMPORTED_MODULE_13__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Translate text into many languages.",
     id: "gui.extension.translate.description"
   }),
@@ -111622,9 +112151,9 @@ __webpack_require__.r(__webpack_exports__);
   name: 'Makey Makey',
   extensionId: 'makeymakey',
   collaborator: 'JoyLabz',
-  iconURL: _makeymakey_makeymakey_png__WEBPACK_IMPORTED_MODULE_12__,
-  insetIconURL: _makeymakey_makeymakey_small_svg__WEBPACK_IMPORTED_MODULE_13__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _makeymakey_makeymakey_png__WEBPACK_IMPORTED_MODULE_14__,
+  insetIconURL: _makeymakey_makeymakey_small_svg__WEBPACK_IMPORTED_MODULE_15__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Make anything into a key.",
     id: "gui.extension.makeymakey.description"
   }),
@@ -111633,9 +112162,9 @@ __webpack_require__.r(__webpack_exports__);
   name: 'micro:bit',
   extensionId: 'microbit',
   collaborator: 'micro:bit',
-  iconURL: _microbit_microbit_png__WEBPACK_IMPORTED_MODULE_14__,
-  insetIconURL: _microbit_microbit_small_svg__WEBPACK_IMPORTED_MODULE_15__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _microbit_microbit_png__WEBPACK_IMPORTED_MODULE_16__,
+  insetIconURL: _microbit_microbit_small_svg__WEBPACK_IMPORTED_MODULE_17__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Connect your projects with the world.",
     id: "gui.extension.microbit.description"
   }),
@@ -111645,9 +112174,9 @@ __webpack_require__.r(__webpack_exports__);
   internetConnectionRequired: true,
   launchPeripheralConnectionFlow: true,
   useAutoScan: false,
-  connectionIconURL: _microbit_microbit_illustration_svg__WEBPACK_IMPORTED_MODULE_16__,
-  connectionSmallIconURL: _microbit_microbit_small_svg__WEBPACK_IMPORTED_MODULE_15__,
-  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  connectionIconURL: _microbit_microbit_illustration_svg__WEBPACK_IMPORTED_MODULE_18__,
+  connectionSmallIconURL: _microbit_microbit_small_svg__WEBPACK_IMPORTED_MODULE_17__,
+  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Connecting",
     id: "gui.extension.microbit.connectingMessage"
   }),
@@ -111656,9 +112185,9 @@ __webpack_require__.r(__webpack_exports__);
   name: 'LEGO MINDSTORMS EV3',
   extensionId: 'ev3',
   collaborator: 'LEGO',
-  iconURL: _ev3_ev3_png__WEBPACK_IMPORTED_MODULE_17__,
-  insetIconURL: _ev3_ev3_small_svg__WEBPACK_IMPORTED_MODULE_18__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _ev3_ev3_png__WEBPACK_IMPORTED_MODULE_19__,
+  insetIconURL: _ev3_ev3_small_svg__WEBPACK_IMPORTED_MODULE_20__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Build interactive robots and more.",
     id: "gui.extension.ev3.description"
   }),
@@ -111668,9 +112197,9 @@ __webpack_require__.r(__webpack_exports__);
   internetConnectionRequired: true,
   launchPeripheralConnectionFlow: true,
   useAutoScan: false,
-  connectionIconURL: _ev3_ev3_hub_illustration_svg__WEBPACK_IMPORTED_MODULE_19__,
-  connectionSmallIconURL: _ev3_ev3_small_svg__WEBPACK_IMPORTED_MODULE_18__,
-  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  connectionIconURL: _ev3_ev3_hub_illustration_svg__WEBPACK_IMPORTED_MODULE_21__,
+  connectionSmallIconURL: _ev3_ev3_small_svg__WEBPACK_IMPORTED_MODULE_20__,
+  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Connecting. Make sure the pin on your EV3 is set to 1234.",
     id: "gui.extension.ev3.connectingMessage"
   }),
@@ -111679,9 +112208,9 @@ __webpack_require__.r(__webpack_exports__);
   name: 'LEGO BOOST',
   extensionId: 'boost',
   collaborator: 'LEGO',
-  iconURL: _boost_boost_png__WEBPACK_IMPORTED_MODULE_24__,
-  insetIconURL: _boost_boost_small_svg__WEBPACK_IMPORTED_MODULE_25__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _boost_boost_png__WEBPACK_IMPORTED_MODULE_26__,
+  insetIconURL: _boost_boost_small_svg__WEBPACK_IMPORTED_MODULE_27__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Bring robotic creations to life.",
     id: "gui.extension.boost.description"
   }),
@@ -111691,10 +112220,10 @@ __webpack_require__.r(__webpack_exports__);
   internetConnectionRequired: true,
   launchPeripheralConnectionFlow: true,
   useAutoScan: true,
-  connectionIconURL: _boost_boost_illustration_svg__WEBPACK_IMPORTED_MODULE_26__,
-  connectionSmallIconURL: _boost_boost_small_svg__WEBPACK_IMPORTED_MODULE_25__,
-  connectionTipIconURL: _boost_boost_button_illustration_svg__WEBPACK_IMPORTED_MODULE_27__,
-  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  connectionIconURL: _boost_boost_illustration_svg__WEBPACK_IMPORTED_MODULE_28__,
+  connectionSmallIconURL: _boost_boost_small_svg__WEBPACK_IMPORTED_MODULE_27__,
+  connectionTipIconURL: _boost_boost_button_illustration_svg__WEBPACK_IMPORTED_MODULE_29__,
+  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Connecting",
     id: "gui.extension.boost.connectingMessage"
   }),
@@ -111703,9 +112232,9 @@ __webpack_require__.r(__webpack_exports__);
   name: 'LEGO Education WeDo 2.0',
   extensionId: 'wedo2',
   collaborator: 'LEGO',
-  iconURL: _wedo2_wedo_png__WEBPACK_IMPORTED_MODULE_20__,
-  insetIconURL: _wedo2_wedo_small_svg__WEBPACK_IMPORTED_MODULE_21__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _wedo2_wedo_png__WEBPACK_IMPORTED_MODULE_22__,
+  insetIconURL: _wedo2_wedo_small_svg__WEBPACK_IMPORTED_MODULE_23__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Build with motors and sensors.",
     id: "gui.extension.wedo2.description"
   }),
@@ -111715,10 +112244,10 @@ __webpack_require__.r(__webpack_exports__);
   internetConnectionRequired: true,
   launchPeripheralConnectionFlow: true,
   useAutoScan: true,
-  connectionIconURL: _wedo2_wedo_illustration_svg__WEBPACK_IMPORTED_MODULE_22__,
-  connectionSmallIconURL: _wedo2_wedo_small_svg__WEBPACK_IMPORTED_MODULE_21__,
-  connectionTipIconURL: _wedo2_wedo_button_illustration_svg__WEBPACK_IMPORTED_MODULE_23__,
-  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  connectionIconURL: _wedo2_wedo_illustration_svg__WEBPACK_IMPORTED_MODULE_24__,
+  connectionSmallIconURL: _wedo2_wedo_small_svg__WEBPACK_IMPORTED_MODULE_23__,
+  connectionTipIconURL: _wedo2_wedo_button_illustration_svg__WEBPACK_IMPORTED_MODULE_25__,
+  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Connecting",
     id: "gui.extension.wedo2.connectingMessage"
   }),
@@ -111727,9 +112256,9 @@ __webpack_require__.r(__webpack_exports__);
   name: 'Go Direct Force & Acceleration',
   extensionId: 'gdxfor',
   collaborator: 'Vernier',
-  iconURL: _gdxfor_gdxfor_png__WEBPACK_IMPORTED_MODULE_28__,
-  insetIconURL: _gdxfor_gdxfor_small_svg__WEBPACK_IMPORTED_MODULE_29__,
-  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  iconURL: _gdxfor_gdxfor_png__WEBPACK_IMPORTED_MODULE_30__,
+  insetIconURL: _gdxfor_gdxfor_small_svg__WEBPACK_IMPORTED_MODULE_31__,
+  description: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Sense push, pull, motion, and spin.",
     id: "gui.extension.gdxfor.description"
   }),
@@ -111739,13 +112268,20 @@ __webpack_require__.r(__webpack_exports__);
   internetConnectionRequired: true,
   launchPeripheralConnectionFlow: true,
   useAutoScan: false,
-  connectionIconURL: _gdxfor_gdxfor_illustration_svg__WEBPACK_IMPORTED_MODULE_30__,
-  connectionSmallIconURL: _gdxfor_gdxfor_small_svg__WEBPACK_IMPORTED_MODULE_29__,
-  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_1__.FormattedMessage, {
+  connectionIconURL: _gdxfor_gdxfor_illustration_svg__WEBPACK_IMPORTED_MODULE_32__,
+  connectionSmallIconURL: _gdxfor_gdxfor_small_svg__WEBPACK_IMPORTED_MODULE_31__,
+  connectingMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_3__.FormattedMessage, {
     defaultMessage: "Connecting",
     id: "gui.extension.gdxfor.connectingMessage"
   }),
   helpLink: 'https://scratch.mit.edu/vernier'
+}, {
+  name: 'BlockJS',
+  extensionId: 'blockjs',
+  iconURL: _blockjs_blockjs_banner_svg__WEBPACK_IMPORTED_MODULE_1__,
+  insetIconURL: _blockjs_blockjs_small_svg__WEBPACK_IMPORTED_MODULE_2__,
+  description: 'JavaScript programming blocks for WaffleScript.',
+  featured: true
 }]);
 
 /***/ },
@@ -190315,6 +190851,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("<svg version=\"1.1\" width=\"2\" height=\"2\" viewBox=\"-1 -1 2 2\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n  <!-- Exported by Scratch - http://scratch.mit.edu/ -->\n</svg>");
+
+/***/ },
+
+/***/ "./node_modules/raw-loader/dist/cjs.js!./src/lib/default-project/waffie.svg?"
+/*!***********************************************************************************!*\
+  !*** ./node_modules/raw-loader/dist/cjs.js!./src/lib/default-project/waffie.svg? ***!
+  \***********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"82.29978\" height=\"101.7357\" viewBox=\"0,0,82.29978,101.7357\"><g transform=\"translate(-196.51085,-127.16633)\"><g stroke-miterlimit=\"10\"><path d=\"M227.13247,206.35503l-2.1047,20.44565l-2.70604,0.30067\" fill=\"none\" stroke=\"#000000\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M259.00363,227.40203h-2.70604l-2.40537,-22.55035\" fill=\"none\" stroke=\"#000000\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M264.71638,184.7067l6.3141,30.36781\" fill=\"none\" stroke=\"#000000\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M216.60897,188.42514l-7.21611,25.55706\" fill=\"none\" stroke=\"#000000\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M224.46151,203.93966c-4.63984,0 -8.40116,-3.76132 -8.40116,-8.40116v-31.07699c0,-4.63984 3.76132,-8.40116 8.40116,-8.40116h31.07699c4.63984,0 8.40116,3.76132 8.40116,8.40116v31.07699c0,4.63984 -3.76132,8.40116 -8.40116,8.40116z\" fill=\"#ffdb7d\" stroke=\"#ff8800\" stroke-width=\"4.5\" stroke-linecap=\"butt\"/><path d=\"M217.52766,168.86295h44.68735\" fill=\"none\" stroke=\"#ff8800\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M262.34368,180h-44.68736\" fill=\"none\" stroke=\"#ff8800\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M261.97864,190.87972h-44.68735\" fill=\"none\" stroke=\"#ff8800\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M251.00839,157.71018v44.68735\" fill=\"none\" stroke=\"#ff8800\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M239.87133,202.5262v-44.68736\" fill=\"none\" stroke=\"#ff8800\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M228.99162,202.16116v-44.68735\" fill=\"none\" stroke=\"#ff8800\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M236.3628,171.63672c-2.22431,4.44863 -22.55586,13.53753 -26.76724,9.32616c-1.45418,-1.45418 -9.70089,-15.69202 -7.38615,-19.16414c1.34692,-2.02038 2.76747,-4.62439 5.6921,-4.10263c1.0181,0.18163 3.02944,1.77623 3.01246,0.74219c-0.23133,-14.08516 26.43548,-13.56212 35.66652,-12.94672c5.57333,0.37156 11.75945,1.48182 14.58834,6.10251c0.10827,0.17684 0.39651,-0.12537 0.60064,-0.16174c10.96584,-1.95393 9.7495,6.73694 5.87385,12.57722c-0.55108,0.83042 1.9373,0.48355 2.92383,0.62512c1.97798,0.28384 5.19516,3.83255 4.92031,5.82086c-2.02758,14.66806 -24.53897,2.48461 -31.81321,-0.66349c-0.80007,-0.34625 -5.9729,1.21839 -7.17227,1.21839z\" fill=\"#884800\" stroke=\"none\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M198.27677,154.22891l9.99489,3.71964l-6.27525,6.27525z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M197.1117,164.90886l9.69763,-4.43727v8.87454z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M199.43383,171.83732l6.88458,-8.1447l3.77939,8.02954z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M198.06747,173.61047l10.38404,-2.43008l-1.7565,8.69898z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M203.00464,183.15213l5.6243,-9.06095l4.90907,7.39314z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M208.77172,187.63952l1.23,-10.59342l7.59016,4.59857z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M238.7,141.09208l-3.71964,9.99489l-6.27524,-6.27525z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M228.02005,139.927l4.43727,9.69764h-8.87453z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M221.09159,142.24913l8.1447,6.88458l-8.02955,3.77939z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M219.31844,140.88277l2.43008,10.38404l-8.69897,-1.7565z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M209.77678,145.81994l9.06095,5.6243l-7.39314,4.90907z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M205.28939,151.58702l10.59342,1.23l-4.59857,7.59016z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M269.53588,149.79767l-8.381,6.59487l-2.08852,-8.62528z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M261.02569,143.24058l-1.26299,10.58954l-7.5758,-4.62219z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M253.90171,141.61428l3.36703,10.11912l-8.82291,-0.95578z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M253.0997,139.52436l-3.33394,10.13007l-6.51108,-6.03019z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M242.38295,138.76936l4.80559,9.52049l-8.86802,0.34004z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M235.54855,141.35527l8.40251,6.56744l-7.87884,4.08428z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M277.90759,179.17308l-10.26118,-2.90543l5.75133,-6.75866z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M278.21171,168.43408l-9.3102,5.2013l-0.71229,-8.8459z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M275.34098,161.71434l-6.20866,8.671l-4.41166,-7.7003z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M276.56061,159.83725l-10.15549,3.25569l1.05263,-8.81189z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M270.87353,150.72264l-4.8789,9.48314l-5.48662,-6.97528z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M264.76489,146.71261l-0.37577,10.65797l-7.93477,-3.97454z\" fill=\"#884800\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M233.10848,157.71535l-18.49541,3.95202\" fill=\"none\" stroke=\"#884800\" stroke-width=\"0.5\" stroke-linecap=\"round\"/><path d=\"M266.91658,161.11843c-2.39317,0.11205 -7.19011,-1.283 -9.3243,-2.32015c-1.08312,-0.52636 -1.80173,0.58126 -3.00598,0.58126c-7.29263,0 -14.26306,-2.42288 -21.75609,-1.11805c-5.99094,1.04325 -18.36622,7.1933 -23.47077,3.79027c-7.21845,-4.8123 11.88541,-11.21122 15.14001,-11.93447c4.00143,-0.88921 8.66113,-3.40962 12.80452,-3.16161c13.35793,0.79955 18.59948,4.08618 30.4477,6.71912l0.55966,0.27983c1.1006,0.52174 1.90665,1.56361 2.10067,2.80814c0.897,1.97435 0.70858,4.15882 -3.49543,4.35566z\" fill=\"#878787\" stroke=\"none\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M206.16212,155.8433c0,-10.52031 14.57966,-27.42697 32.56458,-27.42697c17.98492,0 32.56458,16.90666 32.56458,27.42697c0,1.40566 -0.26028,2.77577 -0.7542,4.09472c-4.58729,-7.26936 -16.53852,-12.45252 -30.55929,-12.45252c-15.58187,0 -28.60768,6.40161 -31.81038,14.95398c-1.29698,-2.05529 -2.00529,-4.27735 -2.00529,-6.59618z\" fill=\"#b3b3b3\" stroke=\"#000000\" stroke-width=\"2.5\" stroke-linecap=\"butt\"/><path d=\"M208.21716,163.98445c0,0 20.47653,-5.8843 30.95281,-6.36535c10.17051,-0.46702 31.01475,3.5199 31.01475,3.5199\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><image x=\"292.6586\" y=\"263.6791\" transform=\"scale(0.77121,0.5)\" width=\"35\" height=\"30\" xlink:href=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAeCAYAAACmPacqAAACpklEQVR4AbyWsY7TQBCGbScF4gmo6BDvkKND0FBQHxQgCkSJkFDipI6dSIgKWt6BFnQN0qU8CiokJEqa4xES3/9t7Nx67bXsxLnT/t7ZmdmZL/bauig44C9N07MDtle27g0jkKxS7UBHZ5gkSd61AVHO365snWG6NBBQhtru6RVGjc+R21y+VlC9wghihNT8fLPZxLJLQ/5GqB0Micvl8n5p9/6L0XA4/Cmgx8gtQy/k+g1MXcBN3Gc9m82+zySAkFuDvqjwR/aicPY9A4QAQm59GKQzc2fc4LHWACGAkNunb5hUDZAm/wAIAYSKzF5h4jieIhVP1eSF5sYBEFIuB/19rzBF5xzoVOcgQYXfNwMkXRwFxmrKtyYGCFn+WvNoMFmWfbY6toJqhOHXoMVi8cAq3MqcTqcflMhhRjLNaITywgjipbabzTpgfOa17DY4O0i7AEIyzTB19SOfmlV+8cIofiqVxnw+fxSG4b2Ss8UCIKRUgJDMINCPfGKM/NIEQ8pKF3QLkCiKvmn9RtprAIS0GSAk83rUwtBYB/CfNp4gpd/JQWT6B/uQP2MbUU3zPdJdvtRxSLbeIKjAUIzGSvxaJFnzSpDe/+DYh6iBrH21pmpdKlC8+q9KMOv1ekQxJbjjjxwr/aITzZ+kxkENBBBqTN4GOdDPSzC6G1+2sWAl+39uB3pNP+YghcvM8j00hucCEAIIedJ27hJM7jV3YDKZ/MjXtZNAQjeAD7l+gBBAyI0X6xKMnuGFivEoinhlzu9SBcROVI0Q2T5sgBBACJ+tEsxgMHhmBw+1AUJuHYCQ/LclPh2agurbZLw9XwBCNWXvys+TAOhX6c7UJPfqUuPaxyc/37O3Oxg5wvF4/LvX7p5i9EJu2MDEcRy6gZtY62V4bfe5AgAA//+E6A5yAAAABklEQVQDAATTTeBTEqRgAAAAAElFTkSuQmCC\" fill=\"none\" stroke=\"none\" stroke-width=\"0.5\" stroke-linecap=\"butt\"/><path d=\"M223.61785,187.11837l-9.54015,-13.46846l22.44743,0.56118v13.09434z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"2.5\" stroke-linecap=\"butt\"/><path d=\"M243.89634,187.7211v-13.09433l22.44743,-0.56118l-9.54016,13.46846z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"2.5\" stroke-linecap=\"butt\"/><path d=\"M234.47008,180.60546h12.9626\" fill=\"none\" stroke=\"#000000\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><path d=\"M225.22237,182.58146l6.24418,-6.24418\" fill=\"none\" stroke=\"#5f5f5f\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M233.93726,180.3888l-4.03105,4.03106\" fill=\"none\" stroke=\"#5f5f5f\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M256.70086,176.27871l-6.24418,6.24418\" fill=\"none\" stroke=\"#5f5f5f\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M255.14052,184.36128l4.03105,-4.03106\" fill=\"none\" stroke=\"#5f5f5f\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M239.05442,196.72967v-5.84898h12.9626v6.63938c0,0 -3.80399,6.32322 -5.84898,6.32322c-2.25526,0 -7.11362,-7.11362 -7.11362,-7.11362z\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"3\" stroke-linecap=\"butt\"/></g></g></svg><!--rotationCenter:43.489152884306264:52.83367000000001-->");
 
 /***/ },
 
@@ -391589,6 +392140,28 @@ module.exports = __webpack_require__.p + "static/assets/text-to-speech.6c1e56fd6
 
 "use strict";
 module.exports = __webpack_require__.p + "static/assets/video-sensing.47a31ffe10589efbb521.jpg";
+
+/***/ },
+
+/***/ "./src/lib/libraries/extensions/blockjs/blockjs-banner.svg"
+/*!*****************************************************************!*\
+  !*** ./src/lib/libraries/extensions/blockjs/blockjs-banner.svg ***!
+  \*****************************************************************/
+(module) {
+
+"use strict";
+module.exports = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMzYwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjQyMTNBIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQwMzQ1RSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CgogIDxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMzYwIiBmaWxsPSJ1cmwoI2JnKSIvPgoKICA8cGF0aCBkPSJtMjA1IDExMC01NSA3MCA1NSA3MG0yMzAtMTQwIDU1IDcwLTU1IDcwIgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y0Qjk0MiIgc3Ryb2tlLXdpZHRoPSIxNyIKICAgICAgICBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KCiAgPHBhdGggZD0ibTM0NSA4MC01MCAyMDAiCiAgICAgICAgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgPHRleHQgeD0iMzIwIiB5PSIzMzAiCiAgICAgICAgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiCiAgICAgICAgZm9udC1zaXplPSI0OCIKICAgICAgICBmb250LXdlaWdodD0iYm9sZCIKICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGZpbGw9IiNGRkZGRkYiPkJsb2NrSlM8L3RleHQ+Cjwvc3ZnPgo=";
+
+/***/ },
+
+/***/ "./src/lib/libraries/extensions/blockjs/blockjs-small.svg"
+/*!****************************************************************!*\
+  !*** ./src/lib/libraries/extensions/blockjs/blockjs-small.svg ***!
+  \****************************************************************/
+(module) {
+
+"use strict";
+module.exports = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTEiIGZpbGw9IiMyNDIxM0EiLz4KICA8cGF0aCBkPSJtMTcgMTItMTEgMTIgMTEgMTJtMTQtMjQgMTEgMTItMTEgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y0Qjk0MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMjcgOC03IDMyIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=";
 
 /***/ },
 
