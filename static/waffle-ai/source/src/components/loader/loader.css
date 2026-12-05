@@ -1,0 +1,182 @@
+@import "../../css/colors.css";
+@import "../../css/z-index.css";
+
+.background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    z-index: $z-index-loader;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #F5C75E;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #754719;
+}
+
+.fullscreen {
+    position: absolute;
+}
+
+/* The repeating >_ pattern sits directly on the gold background. */
+.pattern {
+    position: absolute;
+    width: 160%;
+    height: 160%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    transform: rotate(135deg);
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.22;
+}
+
+.patternLine {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-family: monospace;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 8px;
+    color: #754719;
+}
+
+/* Animated blue gradient border. */
+.loaderFrame {
+    --progress-angle: 0deg;
+
+    position: relative;
+    width: min(520px, calc(100% - 40px));
+    padding: 4px;
+    border-radius: 25px;
+    isolation: isolate;
+    background: conic-gradient(
+        from var(--progress-angle),
+        #176BFF,
+        #36D9FF,
+        #775CFF,
+        #176BFF
+    );
+    animation: borderPulse 2.4s ease-in-out infinite;
+    box-shadow:
+        0 0 18px rgba(31, 133, 255, 0.35),
+        0 0 45px rgba(31, 133, 255, 0.18);
+}
+
+.loaderContent {
+    position: relative;
+    z-index: 1;
+    min-height: 235px;
+    padding: 38px 34px;
+    border-radius: 21px;
+    background: rgba(245, 199, 94, 0.94);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.logo {
+    margin-bottom: 28px;
+    color: #754719;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+.loadingTitle {
+    margin-bottom: 9px;
+    color: #57330F;
+    font-size: 23px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.loadingDetail {
+    min-height: 20px;
+    margin-bottom: 30px;
+    color: #805522;
+    font-size: 13px;
+    text-align: center;
+}
+
+.progressInfo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #654016;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.progressTrack {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(117, 71, 25, 0.2);
+}
+
+.progressFill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        #176BFF,
+        #36D9FF,
+        #775CFF
+    );
+    box-shadow: 0 0 12px rgba(23, 107, 255, 0.5);
+    transition: width 500ms ease;
+}
+
+.footerText {
+    margin-top: 20px;
+    color: #91652E;
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+@keyframes borderPulse {
+    0%, 100% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+
+    50% {
+        filter: brightness(1.3);
+        transform: scale(1.008);
+    }
+}
+
+@media (max-width: 600px) {
+    .loaderContent {
+        padding: 30px 22px;
+    }
+
+    .loadingTitle {
+        font-size: 19px;
+    }
+
+    .patternLine {
+        font-size: 60px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loaderFrame {
+        animation: none;
+    }
+
+    .progressFill {
+        transition: none;
+    }
+}
