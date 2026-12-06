@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | WaffleScript</title>
+<style>
+:root {
+  --paper: #fffaf0;
+  --paper-deep: #f6ecd8;
+  --gold: #f6c94b;
+  --gold-light: #ffe49a;
+  --orange: #e98a32;
+  --orange-dark: #a9511d;
+  --ink: #382b20;
+  --muted: #806e5b;
+  --line: #e8d9bd;
+  --white: #fffefa;
+  --green: #68845a;
+  --shadow: 0 3px 0 rgba(75, 48, 20, .10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12px 12px, rgba(190,145,62,.10) 1.2px, transparent 1.3px) 0 0 / 24px 24px,
+    var(--paper);
+  font: 16px/1.55 "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+}
+a { color: var(--orange-dark); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: #713a18; }
+.site-header {
+  background: var(--gold);
+  border-bottom: 4px solid #dba92e;
+  box-shadow: var(--shadow);
+}
+.nav {
+  max-width: 1120px; margin: auto; min-height: 70px; padding: 10px 22px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; color: var(--ink);
+  text-decoration: none; font-size: 1.25rem; font-weight: 900; letter-spacing: -.5px;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 36px; height: 32px; display: inline-grid; place-items: center;
+  background: var(--white); border: 2px solid var(--ink); border-radius: 9px 9px 12px 5px;
+  box-shadow: 3px 3px 0 rgba(56,43,32,.18); transform: rotate(-4deg);
+  font-size: 18px;
+}
+.nav-links { display: flex; align-items: center; gap: 7px; margin-left: auto; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--ink); text-decoration: none; font-weight: 800; font-size: .94rem;
+  padding: 8px 12px; border-radius: 7px;
+}
+.nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,.55); }
+.nav-links .create-link { background: var(--ink); color: var(--gold-light); }
+.nav-links .create-link:hover { background: #59412c; }
+main { max-width: 1120px; margin: 0 auto; padding: 34px 22px 72px; }
+.eyebrow { color: var(--orange-dark); font-size: .76rem; letter-spacing: 1.6px; font-weight: 900; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.3rem); line-height: .99; letter-spacing: -2px; margin: 9px 0 18px; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.7px; line-height: 1.1; }
+h3 { line-height: 1.2; }
+.lead { color: var(--muted); font-size: 1.12rem; max-width: 660px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 17px; border-radius: 8px; background: var(--gold);
+  border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+}
+.button:hover { color: var(--ink); transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.button.dark { background: var(--ink); color: var(--gold-light); }
+.button.orange { background: var(--orange); }
+.paper-panel { background: var(--white); border: 2px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.notice {
+  margin: 24px 0; padding: 13px 16px; background: #fff0c7; border: 1px dashed #d69a2d;
+  border-left: 6px solid var(--orange); border-radius: 8px; font-size: .92rem;
+}
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 42px 0 18px; }
+.section-head p { color: var(--muted); margin: 0; }
+footer { border-top: 2px solid var(--line); padding: 22px; color: var(--muted); font-size: .88rem; }
+.footer-inner { max-width: 1076px; margin: auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+@media (max-width: 680px) {
+  .nav { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .nav-links { width: 100%; margin: 0; gap: 2px; }
+  .nav-links a { padding: 7px 9px; font-size: .88rem; }
+  main { padding: 26px 16px 54px; }
+  .section-head { align-items: flex-start; flex-direction: column; }
+}
+
+.about-top { display:grid; grid-template-columns: 1.2fr .8fr; gap:50px; align-items:center; padding:22px 0 12px; }
+.about-top section > p:not(.lead) { max-width:600px; }
+.waffle-doodle { min-height:290px; position:relative; display:grid; place-items:center; background:#f9e5ae; border:2px solid #e7c56e; border-radius:48% 52% 44% 56%; transform:rotate(2deg); }
+.sun { position:absolute; width:210px; height:210px; border-radius:50%; background:#f5c94c; right:5%; top:8%; opacity:.55; }
+.waffle { position:relative; display:grid; grid-template-columns:repeat(3,55px); gap:7px; padding:17px; border:4px solid #92551f; border-radius:15px; background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(133,75,26,.22) 20px 22px), repeating-linear-gradient(90deg,#e9a94a 0 19px,#d88b32 20px 22px); box-shadow:8px 9px 0 rgba(89,55,23,.18); transform:rotate(-9deg); }
+.waffle span { display:grid; place-items:center; color:#a65d22; font-size:20px; }
+.doodle-note { position:absolute; bottom:18px; right:16px; font-weight:900; color:#8e5726; transform:rotate(-7deg); }
+.about-columns { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
+.about-columns article { padding:22px; }
+.about-columns p { color:var(--muted); margin-bottom:0; }
+.number { color:var(--orange-dark); font-weight:900; font-size:.8rem; }
+.bottom-note { margin-top:38px; padding:24px 0; border-top:2px dashed var(--line); }
+.bottom-note p { color:var(--muted); }
+@media(max-width:760px){.about-top{grid-template-columns:1fr;gap:24px}.waffle-doodle{min-height:230px}.about-columns{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark">W</span> WaffleScript</a>
+    <div class="nav-links"><a href="explore.html" class="">Explore</a><a href="my-stuff.html" class="">My Stuff</a><a href="about.html" class="active">About</a><a href="profile.html" class="">Profile</a><a class="create-link" href="https://wafflescript.github.io/wafflescript-site/">Create&nbsp; ↗</a></div>
+  </nav>
+</header>
+
+<main>
+  <div class="about-top">
+    <section>
+      <div class="eyebrow">A little about us</div>
+      <h1>Made for making<br><em>cool stuff.</em></h1>
+      <p class="lead">WaffleScript is a creative coding playground where you can build games, animations, stories, and whatever else pops into your head.</p>
+      <p>It is a work in progress, built by a very small team that likes making things and probably drinks too much waffle-themed coffee.</p>
+      <a class="button" href="https://wafflescript.github.io/wafflescript-site/">Open the editor ↗</a>
+    </section>
+    <aside class="waffle-doodle" aria-label="Waffle illustration">
+      <div class="sun"></div><div class="waffle"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+      <div class="doodle-note">ideas go here →</div>
+    </aside>
+  </div>
+  <div class="notice"><strong>Quick heads-up:</strong> WaffleScript is still under heavy development and is currently being coded by two people. If you'd like to support the project, you can <a href="https://coffee.ee/8bitdev" target="_blank" rel="noopener">buy us a coffee</a>.</div>
+  <section class="about-columns">
+    <article class="paper-panel"><span class="number">01</span><h2>Make things</h2><p>Put blocks together, experiment, break stuff, fix it, and turn an idea into something you can share.</p></article>
+    <article class="paper-panel"><span class="number">02</span><h2>Learn by trying</h2><p>You do not need to know everything before you start. Click around and see what happens.</p></article>
+    <article class="paper-panel"><span class="number">03</span><h2>Keep growing</h2><p>New features and improvements are being worked on. There is plenty left to build.</p></article>
+  </section>
+  <section class="bottom-note"><h2>Small team. Big pile of ideas.</h2><p>Thanks for checking out WaffleScript while it is still being built. Your patience means a lot.</p></section>
+</main>
+
+<footer><div class="footer-inner"><span>WaffleScript — make something fun.</span><span>Still cooking. Still improving. 🧇</span></div></footer>
+</body>
+</html>
